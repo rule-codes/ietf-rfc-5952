@@ -1,7 +1,6 @@
 #if Coder
     import ASCII
     import RFC_4291
-    import RFC_4291
     import RFC_5952
     import Serializer
     import Testing
