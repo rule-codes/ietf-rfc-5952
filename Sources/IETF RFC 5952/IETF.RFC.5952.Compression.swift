@@ -1,3 +1,4 @@
+public import Ordinal
 public import RFC_4291
 
 extension IETF.RFC.`5952` {
@@ -43,5 +44,13 @@ extension IETF.RFC.`5952`.Compression {
 
     public var end: Int { start + count }
 
+    /// Whether the field at `field`, counted from 0, is one of the compressed fields.
+    public func contains(_ field: Ordinal) -> Bool {
+        guard let field = Int(exactly: field) else { return false }
+        return range.contains(field)
+    }
+
+    @available(*, deprecated, message: "rewrite: contains(Ordinal(UInt(bitPattern: $0)))")
+    @_disfavoredOverload
     public func contains(_ index: Int) -> Bool { range.contains(index) }
 }
