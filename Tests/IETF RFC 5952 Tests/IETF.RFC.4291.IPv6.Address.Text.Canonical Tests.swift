@@ -1,19 +1,15 @@
 #if Coder
     import ASCII
+    import IETF_RFC_5952
     import RFC_4291
-    import RFC_5952
     import Serializer
     import Testing
 
-    @Suite
-    struct `RFC 5952 Coder Tests` {
+    extension IETF.RFC.`4291`.IPv6.Address.Text.Canonical {
+        @Suite struct Test {}
     }
 
-    extension `RFC 5952 Coder Tests` {
-        @Suite struct `Canonical Text Tests` {}
-    }
-
-    extension `RFC 5952 Coder Tests`.`Canonical Text Tests` {
+    extension IETF.RFC.`4291`.IPv6.Address.Text.Canonical.Test {
 
         static func text(_ address: IETF.RFC.`4291`.IPv6.Address) -> String {
             var codes: [ASCII.Code] = []

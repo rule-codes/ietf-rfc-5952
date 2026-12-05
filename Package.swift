@@ -11,7 +11,7 @@ let package = Package(
         .visionOS(.v27),
     ],
     products: [
-        .library(name: "RFC 5952", targets: ["RFC 5952"])
+        .library(name: "IETF RFC 5952", targets: ["IETF RFC 5952"])
     ],
     traits: [
         .trait(name: "Coder", description: "Wire coders for RFC 5952 types")
@@ -33,22 +33,24 @@ let package = Package(
         ),
         .package(url: "https://github.com/rule-codes/ietf-rfc-4648", branch: "main"),
         .package(url: "https://github.com/rule-codes/serializer", branch: "main"),
+        .package(url: "https://github.com/rule-codes/ordinal", branch: "main"),
     ],
     targets: [
         .target(
-            name: "RFC 5952",
+            name: "IETF RFC 5952",
             dependencies: [
                 .product(name: "IETF RFC", package: "ietf-rfc"),
                 .product(name: "RFC 4291", package: "ietf-rfc-4291"),
                 .product(name: "ASCII", package: "ascii"),
                 .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
                 .product(name: "Serializer", package: "serializer"),
+                .product(name: "Ordinal", package: "ordinal"),
             ]
         ),
         .testTarget(
-            name: "RFC 5952 Tests",
+            name: "IETF RFC 5952 Tests",
             dependencies: [
-                .target(name: "RFC 5952"),
+                .target(name: "IETF RFC 5952"),
                 .product(name: "RFC 4291", package: "ietf-rfc-4291"),
                 .product(name: "ASCII", package: "ascii"),
                 .product(name: "Serializer", package: "serializer"),
