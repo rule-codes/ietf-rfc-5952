@@ -1,6 +1,6 @@
 #if Coder
     public import ASCII
-    public import RFC_4291
+    public import IETF_RFC_4291
     import IETF_RFC_4648
     import Serializer
 

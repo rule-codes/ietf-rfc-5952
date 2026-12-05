@@ -1,5 +1,5 @@
 import IETF_RFC_5952
-import RFC_4291
+import IETF_RFC_4291
 import Testing
 
 extension IETF.RFC.`5952`.Compression {
