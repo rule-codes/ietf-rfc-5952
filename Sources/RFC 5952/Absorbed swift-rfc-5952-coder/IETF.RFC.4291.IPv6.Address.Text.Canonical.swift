@@ -1,7 +1,7 @@
 #if Coder
     public import ASCII
     public import RFC_4291
-    import RFC_4648
+    import IETF_RFC_4648
     import Serializer
 
     extension IETF.RFC.`4291`.IPv6.Address.Text {
@@ -45,7 +45,7 @@
                     buffer.append(ASCII.Code.colon)
                 }
 
-                IETF.RFC.`4648`.Base16.encode(segments[index], into: &buffer, suppressLeadingZeros: true)
+                IETF.RFC.`4648`.Base16.encode(segments[index], into: &buffer, width: .trimmed)
                 index += 1
             }
 
