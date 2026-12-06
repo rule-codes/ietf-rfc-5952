@@ -1,5 +1,5 @@
-public import Ordinal
 public import IETF_RFC_4291
+public import Ordinal
 
 extension IETF.RFC.`5952` {
 
