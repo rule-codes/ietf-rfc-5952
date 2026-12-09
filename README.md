@@ -1,6 +1,6 @@
 # ietf-rfc-5952
 
-Use this package when you need the one canonical text form of an IPv6 address, for display, logs or comparing addresses as text. Start from `IETF.RFC.`4291`.IPv6.Address.Text.Canonical` to write the text, or from `IETF.RFC.`5952`.Compression` if you only need to know which zero fields collapse. For the address type itself and parsing, use swift-rfc-4291. For one namespace that combines both with scoped addresses, use swift-ipv6-standard.
+Use this package when you need the one canonical text form of an IPv6 address, for display, logs or comparing addresses as text. Start from `IETF.RFC.`4291`.IPv6.Address.Text.Canonical` to write the text, or from `IETF.RFC.`5952`.Compression` if you only need to know which zero fields collapse. For the address type itself and parsing, use ietf-rfc-4291. For one namespace that combines both with scoped addresses, use swift-ipv6-standard.
 
 ## Laws
 
