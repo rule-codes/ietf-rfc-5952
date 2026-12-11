@@ -3,7 +3,7 @@ public import Ordinal
 
 extension IETF.RFC.`5952` {
 
-    public struct Compression: Equatable, Hashable {
+    @frozen public struct Compression: Equatable, Hashable {
 
         public let start: Int
 
@@ -44,7 +44,6 @@ extension IETF.RFC.`5952`.Compression {
 
     public var end: Int { start + count }
 
-    /// Whether the field at `field`, counted from 0, is one of the compressed fields.
     public func contains(_ field: Ordinal) -> Bool {
         guard let field = Int(exactly: field) else { return false }
         return range.contains(field)

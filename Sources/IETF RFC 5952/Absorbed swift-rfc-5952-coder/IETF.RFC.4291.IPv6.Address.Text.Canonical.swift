@@ -6,7 +6,7 @@
 
     extension IETF.RFC.`4291`.IPv6.Address.Text {
 
-        public struct Canonical: Serializer::Serializing {
+        @frozen public struct Canonical: Serializer::Serializing {
 
             public init() {}
         }
