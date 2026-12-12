@@ -1,7 +1,6 @@
 #if Coder
     public import ASCII
     public import IETF_RFC_4291
-    import IETF_RFC_4648
     import Serializer
 
     extension IETF.RFC.`4291`.IPv6.Address.Text {
@@ -21,46 +20,93 @@
             _ address: IETF.RFC.`4291`.IPv6.Address,
             into buffer: inout [ASCII.Code]
         ) {
+            buffer.reserveCapacity(45)
+            Self.write(address) { buffer.append($0) }
+        }
+
+        public static func write(
+            _ address: IETF.RFC.`4291`.IPv6.Address,
+            _ append: (ASCII.Code) -> Void
+        ) {
             let s = address.segments
-            let segments: [UInt16] = [s.0, s.1, s.2, s.3, s.4, s.5, s.6, s.7]
             let compression = IETF.RFC.`5952`.Compression(address)
 
             let embedsIPv4 =
-                segments[0..<4].allSatisfy { $0 == 0 }
-                && ((segments[4] == 0 && segments[5] == 0xffff) || (segments[4] == 0xffff && segments[5] == 0))
-            let hexadecimalCount = embedsIPv4 ? 6 : segments.count
+                s.0 == 0 && s.1 == 0 && s.2 == 0 && s.3 == 0
+                && ((s.4 == 0 && s.5 == 0xffff) || (s.4 == 0xffff && s.5 == 0))
+            let hexadecimalCount = embedsIPv4 ? 6 : 8
 
-            buffer.reserveCapacity(45)
+            func segment(_ index: Int) -> UInt16 {
+                switch index {
+                case 0: s.0
+                case 1: s.1
+                case 2: s.2
+                case 3: s.3
+                case 4: s.4
+                case 5: s.5
+                case 6: s.6
+                default: s.7
+                }
+            }
+
+            func hexadecimal(_ value: UInt16) {
+                var started = false
+                var shift: UInt16 = 12
+                while true {
+                    let nibble = UInt8((value >> shift) & 0xF)
+                    if started || nibble != 0 || shift == 0 {
+                        started = true
+                        append(
+                            nibble < 10
+                                ? ASCII.Code(ASCII.Code.`0`.underlying &+ nibble)
+                                : ASCII.Code(ASCII.Code.a.underlying &+ (nibble &- 10))
+                        )
+                    }
+                    if shift == 0 { break }
+                    shift &-= 4
+                }
+            }
+
+            func decimal(_ value: UInt16) {
+                if value >= 100 {
+                    append(ASCII.Code(ASCII.Code.`0`.underlying &+ UInt8(value / 100)))
+                }
+                if value >= 10 {
+                    append(ASCII.Code(ASCII.Code.`0`.underlying &+ UInt8((value / 10) % 10)))
+                }
+                append(ASCII.Code(ASCII.Code.`0`.underlying &+ UInt8(value % 10)))
+            }
 
             var index = 0
             while index < hexadecimalCount {
                 if let compression, index == compression.start {
-                    buffer.append(ASCII.Code.colon)
-                    buffer.append(ASCII.Code.colon)
+                    append(ASCII.Code.colon)
+                    append(ASCII.Code.colon)
                     index = compression.end
                     continue
                 }
 
                 if index > 0, compression?.end != index {
-                    buffer.append(ASCII.Code.colon)
+                    append(ASCII.Code.colon)
                 }
 
-                IETF.RFC.`4648`.Base16.encode(segments[index], into: &buffer, width: .trimmed)
+                hexadecimal(segment(index))
                 index += 1
             }
 
             guard embedsIPv4 else { return }
 
             if compression?.end != hexadecimalCount {
-                buffer.append(ASCII.Code.colon)
+                append(ASCII.Code.colon)
             }
 
-            for (offset, octet) in [s.6 >> 8, s.6 & 0xff, s.7 >> 8, s.7 & 0xff].enumerated() {
-                if offset > 0 {
-                    buffer.append(ASCII.Code.period)
-                }
-                ASCII.Decimal.serialize(octet, into: &buffer)
-            }
+            decimal(s.6 >> 8)
+            append(ASCII.Code.period)
+            decimal(s.6 & 0xff)
+            append(ASCII.Code.period)
+            decimal(s.7 >> 8)
+            append(ASCII.Code.period)
+            decimal(s.7 & 0xff)
         }
     }
 

@@ -31,7 +31,6 @@ let package = Package(
                 .trait(name: "Serializer", condition: .when(traits: ["Coder"])),
             ]
         ),
-        .package(url: "https://github.com/rule-codes/ietf-rfc-4648", branch: "main"),
         .package(url: "https://github.com/rule-codes/serializer", branch: "main"),
         .package(url: "https://github.com/rule-codes/ordinal", branch: "main"),
     ],
@@ -42,7 +41,6 @@ let package = Package(
                 .product(name: "IETF RFC", package: "ietf-rfc"),
                 .product(name: "IETF RFC 4291", package: "ietf-rfc-4291"),
                 .product(name: "ASCII", package: "ascii"),
-                .product(name: "IETF RFC 4648", package: "ietf-rfc-4648"),
                 .product(name: "Serializer", package: "serializer"),
                 .product(name: "Ordinal", package: "ordinal"),
             ]
