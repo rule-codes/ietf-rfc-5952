@@ -48,8 +48,4 @@ extension IETF.RFC.`5952`.Compression {
         guard let field = Int(exactly: field) else { return false }
         return range.contains(field)
     }
-
-    @available(*, deprecated, message: "rewrite: contains(Ordinal(UInt(bitPattern: $0)))")
-    @_disfavoredOverload
-    public func contains(_ index: Int) -> Bool { range.contains(index) }
 }
