@@ -3,7 +3,7 @@
     public import IETF_RFC_4291
     import Serializer
 
-    extension IETF.RFC.`4291`.IPv6.Address.Text {
+    extension IETF.RFC.`5952` {
 
         @frozen public struct Canonical: Serializer::Serializing {
 
@@ -11,7 +11,7 @@
         }
     }
 
-    extension IETF.RFC.`4291`.IPv6.Address.Text.Canonical {
+    extension IETF.RFC.`5952`.Canonical {
         public typealias Output = IETF.RFC.`4291`.IPv6.Address
         public typealias Buffer = [ASCII.Code]
         public typealias Failure = Never
@@ -110,8 +110,8 @@
         }
     }
 
-    extension Serializer::Serializing where Self == IETF.RFC.`4291`.IPv6.Address.Text.Canonical {
+    extension Serializer::Serializing where Self == IETF.RFC.`5952`.Canonical {
 
-        public static var canonical: IETF.RFC.`4291`.IPv6.Address.Text.Canonical { .init() }
+        public static var canonical: IETF.RFC.`5952`.Canonical { .init() }
     }
 #endif

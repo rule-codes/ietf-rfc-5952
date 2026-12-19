@@ -24,18 +24,18 @@
 
         @Test
         func `IETF RFC 5952 canonical text counted by hand`() {
-            typealias Canonical = IETF.RFC.`4291`.IPv6.Address.Text.Canonical
+            typealias Canonical = IETF.RFC.`5952`.Canonical
             let address = IETF.RFC.`4291`.IPv6.Address(0x2001, 0x0db8, 0, 0, 1, 0, 0, 1)
             let mapped = IETF.RFC.`4291`.IPv6.Address(0, 0, 0, 0, 0, 0xffff, 0xc000, 0x0201)
             var codes: [ASCII.Code] = []
             codes.reserveCapacity(64)
-            Self.record("IETF.RFC.`4291`.IPv6.Address.Text.Canonical.serialize(_:into:)", expected: 0) {
+            Self.record("IETF.RFC.`5952`.Canonical.serialize(_:into:)", expected: 0) {
                 codes.removeAll(keepingCapacity: true)
                 Canonical().serialize(address, into: &codes)
                 Canonical().serialize(mapped, into: &codes)
                 Benchmark.consume(codes.count)
             }
-            Self.record("IETF.RFC.`4291`.IPv6.Address.Text.Canonical.write(_:_:)", expected: 0) {
+            Self.record("IETF.RFC.`5952`.Canonical.write(_:_:)", expected: 0) {
                 var count = 0
                 Canonical.write(address) { _ in count += 1 }
                 Canonical.write(mapped) { _ in count += 1 }

@@ -5,15 +5,15 @@
     import Serializer
     import Testing
 
-    extension IETF.RFC.`4291`.IPv6.Address.Text.Canonical {
+    extension IETF.RFC.`5952`.Canonical {
         @Suite struct Test {}
     }
 
-    extension IETF.RFC.`4291`.IPv6.Address.Text.Canonical.Test {
+    extension IETF.RFC.`5952`.Canonical.Test {
 
         static func text(_ address: IETF.RFC.`4291`.IPv6.Address) -> String {
             var codes: [ASCII.Code] = []
-            IETF.RFC.`4291`.IPv6.Address.Text.Canonical().serialize(address, into: &codes)
+            IETF.RFC.`5952`.Canonical().serialize(address, into: &codes)
 
             return String(decoding: codes.map(\.underlying), as: UTF8.self)
         }
@@ -112,7 +112,7 @@
         @Test
         func `the canonical serializer is reachable through the serializer namespace`() {
             var codes: [ASCII.Code] = []
-            let serializer: IETF.RFC.`4291`.IPv6.Address.Text.Canonical = .canonical
+            let serializer: IETF.RFC.`5952`.Canonical = .canonical
             serializer.serialize(.loopback, into: &codes)
 
             #expect(String(decoding: codes.map(\.underlying), as: UTF8.self) == "::1")
