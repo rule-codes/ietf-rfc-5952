@@ -1,11 +1,39 @@
 # ietf-rfc-5952
 
-Use this package when you need the one canonical text form of an IPv6 address, for display, logs or comparing addresses as text. Start from `IETF.RFC.`5952`.Canonical` to write the text, or from `IETF.RFC.`5952`.Compression` if you only need to know which zero fields collapse. For the address type itself and parsing, use ietf-rfc-4291. For one namespace that combines both with scoped addresses, use ietf-rfc-4291.
+Use this package when you need the one canonical text form of an IPv6 address, for display, logs or comparing addresses as text.
 
-## Laws
+Class: standard.
 
-- Only the longest run of zero fields is compressed. A single zero field is never compressed, and an address with no run of two or more zero fields has no `IETF.RFC.`5952`.Compression`.
-- When two runs of zero fields are equally long, the first one is compressed.
-- `IETF.RFC.`5952`.Compression.start` counts fields from 0, and `IETF.RFC.`5952`.Compression.range` covers exactly the compressed fields, so `IETF.RFC.`5952`.Compression.end` is the first field after the run.
-- The canonical text writes hexadecimal digits in lowercase, drops leading zeros in each field, and writes the compressed run as a double colon. The unspecified address is a bare double colon, and the loopback address is a double colon followed by 1.
-- An IPv4-mapped address (`::ffff:0:0/96`) or IPv4-translated address (`::ffff:0:0:0/96`) writes its last 32 bits in dotted-decimal form, as in `::ffff:192.0.2.1`, following RFC 5952 section 5. Every other address is written in hexadecimal only.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/ietf-rfc-5952", branch: "main")`
+- `.product(name: "IETF RFC 5952", package: "ietf-rfc-5952")`
+
+## Products
+
+- `IETF RFC 5952` (library)
+
+## Traits
+
+- `Coder`
+
+## Platforms
+
+- macOS 27
+- iOS 27
+- tvOS 27
+- watchOS 27
+- visionOS 27
+
+## Interface
+
+### IETF_RFC_5952
+
+- `IETF.RFC.5952` (enum)
+- `IETF.RFC.5952.Canonical` (struct)
+- `IETF.RFC.5952.Canonical.Buffer` (typealias)
+- `IETF.RFC.5952.Canonical.Failure` (typealias)
+- `IETF.RFC.5952.Canonical.Output` (typealias)
+- `IETF.RFC.5952.Compression` (struct)
