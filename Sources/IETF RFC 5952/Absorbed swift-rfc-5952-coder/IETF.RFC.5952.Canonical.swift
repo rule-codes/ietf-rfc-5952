@@ -114,4 +114,7 @@
 
         public static var canonical: IETF.RFC.`5952`.Canonical { .init() }
     }
+
+    extension IETF.RFC.`5952`.Canonical: Swift.Equatable {}
+    extension IETF.RFC.`5952`.Canonical: Swift.Hashable {}
 #endif
