@@ -1,7 +1,7 @@
 #if Coder
     public import ASCII
     public import IETF_RFC_4291
-    import Serializer
+    public import Serializer
 
     extension IETF.RFC.`5952` {
 
