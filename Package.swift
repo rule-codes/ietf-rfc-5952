@@ -40,8 +40,8 @@ let package = Package(
             dependencies: [
                 .product(name: "IETF RFC", package: "ietf-rfc"),
                 .product(name: "IETF RFC 4291", package: "ietf-rfc-4291"),
-                .product(name: "ASCII", package: "ascii"),
-                .product(name: "Serializer", package: "serializer"),
+                .product(name: "ASCII", package: "ascii", condition: .when(traits: ["Coder"])),
+                .product(name: "Serializer", package: "serializer", condition: .when(traits: ["Coder"])),
                 .product(name: "Ordinal", package: "ordinal"),
             ]
         ),
@@ -50,8 +50,8 @@ let package = Package(
             dependencies: [
                 .target(name: "IETF RFC 5952"),
                 .product(name: "IETF RFC 4291", package: "ietf-rfc-4291"),
-                .product(name: "ASCII", package: "ascii"),
-                .product(name: "Serializer", package: "serializer"),
+                .product(name: "ASCII", package: "ascii", condition: .when(traits: ["Coder"])),
+                .product(name: "Serializer", package: "serializer", condition: .when(traits: ["Coder"])),
             ]
         ),
     ],
