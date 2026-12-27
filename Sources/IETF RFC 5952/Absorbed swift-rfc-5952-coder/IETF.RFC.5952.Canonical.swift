@@ -56,25 +56,23 @@
                     let nibble = UInt8((value >> shift) & 0xF)
                     if started || nibble != 0 || shift == 0 {
                         started = true
-                        append(
-                            nibble < 10
-                                ? ASCII.Code(ASCII.Code.`0`.underlying &+ nibble)
-                                : ASCII.Code(ASCII.Code.a.underlying &+ (nibble &- 10))
-                        )
+                        if let code = ASCII.Hexadecimal.code(nibble, case: .lower) {
+                            append(code)
+                        }
                     }
                     if shift == 0 { break }
                     shift &-= 4
                 }
             }
 
-            func decimal(_ value: UInt16) {
-                if value >= 100 {
-                    append(ASCII.Code(ASCII.Code.`0`.underlying &+ UInt8(value / 100)))
-                }
-                if value >= 10 {
-                    append(ASCII.Code(ASCII.Code.`0`.underlying &+ UInt8((value / 10) % 10)))
-                }
-                append(ASCII.Code(ASCII.Code.`0`.underlying &+ UInt8(value % 10)))
+            func digit(_ value: UInt8) {
+                if let code = ASCII.Decimal.code(value) { append(code) }
+            }
+
+            func decimal(_ value: UInt8) {
+                if value >= 100 { digit(value / 100) }
+                if value >= 10 { digit(value / 10 % 10) }
+                digit(value % 10)
             }
 
             var index = 0
@@ -100,13 +98,13 @@
                 append(ASCII.Code.colon)
             }
 
-            decimal(s.6 >> 8)
+            decimal(UInt8(s.6 >> 8))
             append(ASCII.Code.period)
-            decimal(s.6 & 0xff)
+            decimal(UInt8(s.6 & 0xff))
             append(ASCII.Code.period)
-            decimal(s.7 >> 8)
+            decimal(UInt8(s.7 >> 8))
             append(ASCII.Code.period)
-            decimal(s.7 & 0xff)
+            decimal(UInt8(s.7 & 0xff))
         }
     }
 

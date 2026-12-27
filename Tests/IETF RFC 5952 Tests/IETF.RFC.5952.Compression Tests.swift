@@ -76,5 +76,37 @@ extension IETF.RFC.`5952`.Compression.Test {
         #expect(compression.contains(2))
         #expect(compression.contains(6))
         #expect(!compression.contains(7))
+        #expect(!compression.contains(1))
+        #expect(!compression.contains(Ordinal(UInt.max)))
+    }
+}
+
+extension IETF.RFC.`5952`.Compression.Test {
+
+    @Test
+    func `every pattern of zero fields compresses its first longest run of two or more`() {
+        for pattern in UInt8.min...UInt8.max {
+            let fields = (0..<8).map { UInt16(pattern >> $0 & 1) }
+            let address = IETF.RFC.`4291`.IPv6.Address(
+                fields[0],
+                fields[1],
+                fields[2],
+                fields[3],
+                fields[4],
+                fields[5],
+                fields[6],
+                fields[7]
+            )
+            let runs = fields.indices.map { start in fields[start...].prefix { $0 == 0 }.count }
+            let longest = runs.max() ?? 0
+            let expected = longest > 1 ? runs.firstIndex(of: longest).map { $0..<($0 + longest) } : nil
+
+            let compression = IETF.RFC.`5952`.Compression(address)
+
+            #expect(compression?.range == expected)
+            #expect(compression?.start == expected?.lowerBound)
+            #expect(compression?.count == expected?.count)
+            #expect(compression?.end == expected?.upperBound)
+        }
     }
 }

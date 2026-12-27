@@ -15,6 +15,8 @@
             Self.record("IETF.RFC.`5952`.Compression.init(_:)", expected: 0) {
                 Benchmark.consume(IETF.RFC.`5952`.Compression(address))
             }
+            Self.record("IETF.RFC.`5952`.Compression.start", expected: 0) { Benchmark.consume(compression?.start) }
+            Self.record("IETF.RFC.`5952`.Compression.count", expected: 0) { Benchmark.consume(compression?.count) }
             Self.record("IETF.RFC.`5952`.Compression.range", expected: 0) { Benchmark.consume(compression?.range) }
             Self.record("IETF.RFC.`5952`.Compression.end", expected: 0) { Benchmark.consume(compression?.end) }
             Self.record("IETF.RFC.`5952`.Compression.contains(_:)", expected: 0) {

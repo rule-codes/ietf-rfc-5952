@@ -52,6 +52,24 @@
         }
 
         @Test
+        func `every hexadecimal digit is written, a zero inside a field included`() {
+            #expect(
+                Self.text(IETF.RFC.`4291`.IPv6.Address(0x1234, 0x5678, 0x9abc, 0xdef0, 0x0010, 0x0a00, 0x1001, 0x000f))
+                    == "1234:5678:9abc:def0:10:a00:1001:f"
+            )
+        }
+
+        @Test
+        func `the bytes of an embedded IPv4 address have one to three decimal digits`() {
+            #expect(
+                Self.text(IETF.RFC.`4291`.IPv6.Address(0, 0, 0, 0, 0, 0xffff, 0x090a, 0x6364)) == "::ffff:9.10.99.100"
+            )
+            #expect(
+                Self.text(IETF.RFC.`4291`.IPv6.Address(0, 0, 0, 0, 0, 0xffff, 0xffc8, 0x6d00)) == "::ffff:255.200.109.0"
+            )
+        }
+
+        @Test
         func `the unspecified address is a bare double colon`() {
             #expect(Self.text(.unspecified) == "::")
         }

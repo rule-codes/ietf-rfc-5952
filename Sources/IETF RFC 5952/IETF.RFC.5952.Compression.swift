@@ -5,40 +5,42 @@ extension IETF.RFC.`5952` {
 
     @frozen public struct Compression: Equatable, Hashable {
 
-        public let start: Int
+        private let first: UInt8
 
-        public let count: Int
+        private let length: UInt8
 
         public init?(_ address: IETF.RFC.`4291`.IPv6.Address) {
             let s = address.segments
-            let segments: [UInt16] = [s.0, s.1, s.2, s.3, s.4, s.5, s.6, s.7]
+            var starts: UInt8 = s.0 == 0 ? 1 : 0
+            starts |= s.1 == 0 ? 1 << 1 : 0
+            starts |= s.2 == 0 ? 1 << 2 : 0
+            starts |= s.3 == 0 ? 1 << 3 : 0
+            starts |= s.4 == 0 ? 1 << 4 : 0
+            starts |= s.5 == 0 ? 1 << 5 : 0
+            starts |= s.6 == 0 ? 1 << 6 : 0
+            starts |= s.7 == 0 ? 1 << 7 : 0
 
-            var longest: (start: Int, count: Int)?
-            var current: (start: Int, count: Int)?
-
-            for (index, segment) in segments.enumerated() {
-                guard segment == 0 else {
-                    current = nil
-                    continue
-                }
-
-                let run = current.map { (start: $0.start, count: $0.count + 1) } ?? (start: index, count: 1)
-                current = run
-
-                if run.count > (longest?.count ?? 1) {
-                    longest = run
-                }
+            var longest: UInt8 = 1
+            for count: UInt8 in 2...8 {
+                let longer = starts & starts >> 1
+                guard longer != 0 else { break }
+                starts = longer
+                longest = count
             }
 
-            guard let longest else { return nil }
+            guard longest > 1 else { return nil }
 
-            self.start = longest.start
-            self.count = longest.count
+            self.first = UInt8(starts.trailingZeroBitCount)
+            self.length = longest
         }
     }
 }
 
 extension IETF.RFC.`5952`.Compression {
+
+    public var start: Int { Int(first) }
+
+    public var count: Int { Int(length) }
 
     public var range: Range<Int> { start..<(start + count) }
 
